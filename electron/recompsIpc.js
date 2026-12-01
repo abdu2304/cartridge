@@ -141,7 +141,7 @@ module.exports = function recompsIpc(m) {
           const key = i ? `${e.id}-${i}` : e.id;
           // a folder, or one save file (zelda3's saves/zelda3.srm): by what's there, else by the name having an ending
           const kind = isDir(d) ? 'dir' : fs.existsSync(d) || path.extname(d) ? 'file' : 'dir';
-          out.push({ key, emu: 'recomp', kind, path: d, base: rec.dir, label: e.name, sub: '', romId: romIds[0] ?? null, romIds, card: false, slot: require('./saveSync').slotOf('recomp', key, kind), prog: rec.flatpak || rec.program, recomp: e.id });
+          out.push({ key, emu: 'recomp', kind, path: d, base: rec.dir, label: e.name, sub: '', romId: romIds[0] ?? null, romIds, card: false, slot: require('./saveSync').slotOf('recomp', key, kind), prog: [rec.flatpak || rec.program, ...R.runsOf(e.id)].filter(Boolean), recomp: e.id });
         });
       }
     } catch (er) { log('recomp save units', er.message); }

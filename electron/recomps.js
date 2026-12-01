@@ -1353,6 +1353,14 @@ function createRecomps(ctx) {
     return true;
   }
   // a verified game's save folders on this device (the recipe's, per build)
+  // 0.9.101: the programs the game itself runs as (Triforce and Longshot start bin/triforce, bin/longshot from their
+  // game folder, not the AppImage), so Save Sync sees the game is open and leaves its saves alone
+  function runsOf(id) {
+    const e = byId(id), rec = installs[id], r = e && recipeOf(e), build = e && buildOf(e, rec);
+    if (!r || !rec || !build?.runs?.length) return [];
+    const v = RC.varsFor(r, build, rec);
+    return build.runs.map((t) => RC.expand(t, v));
+  }
   function verifiedSaves(e, rec) {
     const r = recipeOf(e), build = buildOf(e, rec);
     if (!r || !rec || !build) return [];
@@ -1396,7 +1404,7 @@ function createRecomps(ctx) {
   const pendingSetup = () => catalogue().entries.filter((e) => e.done && installs[e.id] && !readyOf(e, installs[e.id])).map((e) => ({ id: e.id, program: installs[e.id].flatpak || installs[e.id].program }));
   const record = (id) => installs[id] || null;
   const reload = () => { cat = null; repaired = false; installs = readJson(F('recomp-installs.json'), {}); };
-  return { catalogue, byId, details, ready, baseReady: (id) => baseReady(installs[id]), watchSetup, launchArgs, restoreBackup, list, check, install, versions, useVersion, dropVersion, remove, setChannel, setGame, markDone, setAppid, addLink, refresh, ensureFolders, backups, backupSaves, checkSaves, record, saveDirs: (id) => { const e = byId(id); return e?.from === 'verified' ? verifiedSaves(e, installs[id]) : e?.saves?.length ? saveDirs(e, installs[id]) : (installs[id]?.syncSaves || []).filter(exists); }, saveChoices, setSyncSaves, pendingSetup, homeDir, reload, setVerifiedGame, configure, settings, setSettings, refreshRecipes, refreshPortFiles };
+  return { catalogue, byId, details, runsOf, ready, baseReady: (id) => baseReady(installs[id]), watchSetup, launchArgs, restoreBackup, list, check, install, versions, useVersion, dropVersion, remove, setChannel, setGame, markDone, setAppid, addLink, refresh, ensureFolders, backups, backupSaves, checkSaves, record, saveDirs: (id) => { const e = byId(id); return e?.from === 'verified' ? verifiedSaves(e, installs[id]) : e?.saves?.length ? saveDirs(e, installs[id]) : (installs[id]?.syncSaves || []).filter(exists); }, saveChoices, setSyncSaves, pendingSetup, homeDir, reload, setVerifiedGame, configure, settings, setSettings, refreshRecipes, refreshPortFiles };
 }
 
 module.exports = { ciBuildOf, checkDigest, guessSaves, fileArg, argString, setupTpl, companions, placePlan, savePaths, readmePicture, plainNotes, guessFromText, CONSOLES, SLUGS, consoleOfSlug, norm, titleKeys, matchRoms, matchDumps, copyGone, pickBuild, repoOf, projectUrl, releaseOf, expandPath, saveDirs, slugId, hashFile, checkGame, createRecomps };

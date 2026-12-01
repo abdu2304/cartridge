@@ -60,6 +60,7 @@ function validate(r) {
     for (const [k, f] of Object.entries(b.files || {})) if (!['app', 'ini', 'list'].includes(k) || !(k === 'list' ? f.format === 'lines' : ['json', 'flat', 'ini'].includes(f.format)) || !/^\{(dir|home|config|data|appdata|localappdata)\}\//.test(f.path || '')) bad.push(`build file ${k}`);
     if (b.prepare && !(Array.isArray(b.prepare.cmd) && b.prepare.cmd.length && typeof b.prepare.done === 'string' && /^\{(dir|home|config|data|appdata|localappdata)\}\//.test(b.prepare.done))) bad.push('build prepare');
     if (b.run && (/[/\\]\.\.|^\//.test(b.run) || typeof b.run !== 'string')) bad.push('build run');
+    if (b.runs && !(Array.isArray(b.runs) && b.runs.every((f) => typeof f === 'string' && /^\{dir\}\//.test(f) && !/\.\./.test(f)))) bad.push('build runs'); // 0.9.101
     if (b.first && !(typeof b.first.unless === 'string' && /^\{(dir|home|config|data|appdata)\}\//.test(b.first.unless) && Array.isArray(b.first.args))) bad.push('build first');
   }
   if (r.achievements) {

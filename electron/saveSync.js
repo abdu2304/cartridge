@@ -358,7 +358,11 @@ const RUN_MARK = { eden: SW_RUN, lichii: SW_RUN, citron: SW_RUN, yuzu: SW_RUN, s
 // procs (tests): command lines as strings (split at spaces) or arrays of arguments.
 const WRAPPERS = /^(flatpak|bwrap|flatpak-spawn|wine|wine64|wine-preloader|wine64-preloader|proton)$/i; // what runs an emulator for it (Flatpaks, Windows builds through Proton)
 // a recomp's program running (0.9.65): its file as argv[0], or named in a wrapper's arguments (Proton, Steam's reaper)
+// every process's arguments, read once (0.9.101: shared by a port's several programs)
+const procList = () => { const o = []; for (const d of ls('/proc')) if (/^\d+$/.test(d.name)) { try { o.push(fs.readFileSync(`/proc/${d.name}/cmdline`, 'utf8').split('\0').filter(Boolean)); } catch {} } return o; };
+// 0.9.101: prog may be a list (the port's program and the programs its game runs as): any of them running counts
 function progRuns(prog, procs = null) {
+  if (Array.isArray(prog)) { const all = prog.filter(Boolean); if (!all.length) return false; if (all.length > 1) { const list = procs || procList(); return all.some((p) => progRuns(p, list)); } prog = all[0]; }
   if (!prog) return false;
   const want = path.basename(prog);
   const list = procs ? procs.map((c) => (Array.isArray(c) ? c : String(c).split(' '))) : (() => { const o = []; for (const d of ls('/proc')) if (/^\d+$/.test(d.name)) { try { o.push(fs.readFileSync(`/proc/${d.name}/cmdline`, 'utf8').split('\0').filter(Boolean)); } catch {} } return o; })();

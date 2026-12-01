@@ -52,17 +52,19 @@
      "{dir}/game"
     ],
     "done": "{dir}/game/image.bin"
-   }
+   },
+   "runs": [
+    "{dir}/game/bin/triforce"
+   ]
   }
  ],
  "settings": [],
  "saves": [
-  "{data}/triforce/user",
-  "{data}/hookshot"
+  "{data}/triforce/user"
  ],
  "known": {
   "app": [],
   "ini": []
  },
- "rev": 2
+ "rev": 3
 }

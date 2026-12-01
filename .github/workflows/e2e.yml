@@ -41,6 +41,8 @@ jobs:
         run: xvfb-run -a node test/e2e/timings.js
       - name: Best for This Device in Game Settings
         run: xvfb-run -a node test/e2e/bestsettings.js
+      - name: PC port saves between two Cartridges
+        run: xvfb-run -a node test/e2e/portsaves.js
       - name: Captures from Steam and emulator folders
         run: xvfb-run -a node test/e2e/captures.js
       - name: Phone Remote, opened as a phone opens it
