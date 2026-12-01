@@ -78,3 +78,17 @@ test('Longshot: the second Ocarina of Time port, from its own Forgejo, the same 
   assert.deepStrictEqual([b.args, b.prepare.done, r.saves], [['--play', '{dir}/game'], '{dir}/game/image.bin', ['{data}/longshot']]);
   assert.ok(b.prepare.cmd.join(' ').startsWith('{dir}/Longshot.AppImage --cli --prepare --game {gamePosix} --out {dir}/game'));
 });
+
+test('Save Sync sees a port\'s game open by the program it runs as, not only its AppImage (0.9.101)', () => {
+  const S = require('../electron/saveSync');
+  for (const id of ['longshot', 'triforce']) {
+    const r = require(`../electron/recipes/${id}.json`);
+    assert.deepStrictEqual(r.builds[0].runs, [`{dir}/game/bin/${id}`]);
+    assert.deepStrictEqual(R.validate(r), []);
+  }
+  assert.strictEqual(S.progRuns('/x/Longshot.AppImage', [['./bin/longshot']]), false); // before 0.9.101: the game went unseen
+  assert.strictEqual(S.progRuns(['/x/Longshot.AppImage', '/x/game/bin/longshot'], [['./bin/longshot']]), true);
+  assert.strictEqual(S.progRuns(['/x/Longshot.AppImage', '/x/game/bin/longshot'], [['./bin/triforce']]), false); // the other port isn't this one
+  assert.strictEqual(S.progRuns(['/x/Longshot.AppImage', '/x/game/bin/longshot'], [['/x/Longshot.AppImage', '--play']]), true);
+  assert.deepStrictEqual(R.validate({ ...require('../electron/recipes/longshot.json'), builds: [{ ...require('../electron/recipes/longshot.json').builds[0], runs: ['/usr/bin/x'] }] }), ['build runs']);
+});

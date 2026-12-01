@@ -1010,3 +1010,7 @@ Owner sent the Triforce site ("the most recent is the website") and asked to all
 Owner: "add support for a second type of recomp, Longshot, for Ocarina of Time". Longshot is a Hookshot fork where every change is played before it's merged; it now lives on git.magicbean.dev (git.magicbean.dev and git-cdn.magicbean.dev added to the owner's Default environment). A Cartridge Verified port beside Triforce: a Switch 2 Ocarina of Time's page offers both, and Lichii. Code and reasons: docs/VERSIONS.md 0.9.100.
 - Not checked on a device: its build and Play (the owner's copy; its first build also downloads its tools).
 
+## Part 48. 0.9.101 · Port Saves Kept Safe (1 Dec 2026)
+Owner asked whether Longshot was installed (it's in Cartridge; each device installs it from PC Ports, a cloud session can't) and to make sure saves sync between Cartridges. They do, per port; and a real gap was fixed: Save Sync could have touched Triforce's or Longshot's saves while the game was open. Code and reasons: docs/VERSIONS.md 0.9.101.
+- Not checked on a device: a real build of either port playing while Save Sync runs.
+

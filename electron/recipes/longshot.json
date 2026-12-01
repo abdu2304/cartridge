@@ -52,7 +52,10 @@
      "{dir}/game"
     ],
     "done": "{dir}/game/image.bin"
-   }
+   },
+   "runs": [
+    "{dir}/game/bin/longshot"
+   ]
   }
  ],
  "settings": [],
@@ -63,5 +66,5 @@
   "app": [],
   "ini": []
  },
- "rev": 1
+ "rev": 2
 }
